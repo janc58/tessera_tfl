@@ -1,0 +1,21 @@
+# What tools/preview.py shows (docs/PREVIEW.md): a stop with four routes and seven arrivals (one more than the tile
+# shows), its answer in TfL's own shape (a list, in no order). The moments are made from the time of the run
+# ("{now+3m}"), so the countdown never runs out.
+tiles:
+  - tile: next
+    name: Oxford Circus
+    options: { stop: "490010689OJ" }
+  - tile: next
+    name: Route 55 only
+    options: { stop: "490010689OJ", line: "55", walk: 2 }
+    sizes: [1x1]
+
+answers:
+  arrivals:
+    - { lineName: "73", destinationName: "Stoke Newington, Common", expectedArrival: "{now+6m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "390", destinationName: "Archway", expectedArrival: "{now+1m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "55", destinationName: "Walthamstow Central", expectedArrival: "{now+3m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "98", destinationName: "Holborn, Red Lion Square", expectedArrival: "{now+9m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "55", destinationName: "Walthamstow Central", expectedArrival: "{now+12m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "73", destinationName: "Stoke Newington, Common", expectedArrival: "{now+15m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }
+    - { lineName: "390", destinationName: "Archway", expectedArrival: "{now+19m}", platformName: OJ, stationName: "Oxford Circus Station  / Great Titchfiel", towards: "Holborn Or King's Cross" }

@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "due": "Due",
+    "minutes": "{n} min",
+    "then": "then {list}",
+    "none": "Nothing due",
+    "waiting": "Asking for times",
+    "choose_stop": "Choose a stop",
+    "failed": "No times right now",
+    "old": "Times may be old",
+    "stop_line": "{stop} ({letter})"
+  },
+  "app": {
+    "name": "TfL arrivals",
+    "summary": "The next six buses, trams or trains at a London stop, live from Transport for London.",
+    "tile_name": "Next arrivals",
+    "tile_example": "73 Stoke Newington  3 min",
+    "stop": "Stop (ATCO code)",
+    "stop_hint": "The stop's ATCO / NaPTAN code, such as 490010689OJ. The README says where to find it.",
+    "line": "Route",
+    "line_hint": "Empty shows every route that stops here.",
+    "walk": "Walk to the stop",
+    "walk_hint": "Arrivals you can no longer make are skipped."
+  }
+}

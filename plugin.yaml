@@ -1,0 +1,3 @@
+# What a screen gets when it takes this plugin. Tessera includes this file from the screen's <name>.plugins.yaml and
+# adds the plugin's components folder as an external component.
+tfl_arrivals:

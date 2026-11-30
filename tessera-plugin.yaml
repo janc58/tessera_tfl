@@ -1,0 +1,68 @@
+# The plugin's manifest: who made it, what it may do, and what the app shows. No code and no words: every name, label
+# and hint is a key into translations/<language>.json, part "app". The plugins repository's docs/MANIFEST.md has every
+# field.
+id: tfl_arrivals
+version: 0.2.0
+# 0.12 builds on the current Tessera release (plugin API 0.24) and on the dev branch (0.29).
+api: "0.12"
+icon: bus
+maintainer: janc58
+license: MIT
+stage: beta
+topics: [travel]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 10
+
+permissions:
+  network: [api.tfl.gov.uk]
+attributes: [cloud]
+# The Privacy section of the README, once the plugin is pushed to this repository.
+privacy: https://github.com/janc58/tessera_tfl#privacy
+
+tiles:
+  - id: next
+    name: tile_name
+    icon: bus
+    sizes: { min: 1x1, max: 3x3 }
+    memory: 3800
+    data: arrivals
+    example: tile_example
+    # How the editor draws the tile from its data (it cannot run the C++): the first arrival's route in a badge, where
+    # it goes, and the minutes until it comes.
+    preview: { badge: "{line}", title: "{to}", countdown: at }
+    options:
+      - { id: stop, kind: text, label: stop, hint: stop_hint }
+      - { id: line, kind: choice, options_from: lines, label: line, hint: line_hint }
+      - { id: walk, kind: number, min: 0, max: 30, step: 1, unit: min, default: 0, label: walk, hint: walk_hint }
+
+fetch:
+  # TfL's predicted arrivals at one stop point, by its NaPTAN / ATCO code (490... for a bus stop). No key: TfL lets
+  # anonymous callers ask a few hundred times a minute, and this asks once a minute per stop for every screen together.
+  # The answer is every vehicle due in the next half hour or so, in no order; the app keeps the chosen route (every
+  # route when none is chosen), soonest first, and sends six. The screen counts down on its own clock.
+  - id: arrivals
+    url: https://api.tfl.gov.uk/StopPoint/{stop}/Arrivals
+    every: 60s
+    map:
+      items: "$[*]"
+      fields:
+        line: lineName
+        to: destinationName
+        at: { path: expectedArrival, as: epoch }
+        letter: platformName
+        stop: stationName
+        towards: towards
+      where: { line: "{line}" }
+      sort: at
+      limit: 6
+  # The routes that call at the stop now, for the choice in the editor's inspector. The same address as above, so the
+  # app asks TfL once for both.
+  - id: lines
+    url: https://api.tfl.gov.uk/StopPoint/{stop}/Arrivals
+    every: 1h
+    map:
+      items: "$[*]"
+      value: lineName
+      label: [lineName, destinationName]
